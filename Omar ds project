@@ -1,0 +1,33 @@
+void searchText()
+    {
+        string q;
+        cout << "Search word/phrase: "; getline(cin, q);
+
+        auto res = tree.search(q);
+        if (res.empty()) { cout << "Not found.\n"; return; }
+
+        cout << "Found in " << filename << " at positions: ";
+        for (int p : res) cout << p << " ";
+        cout << "\n";
+    }
+};
+
+int main()
+{
+    Editor ed;
+    int choice;
+
+    while (true)
+    {
+        cout << "\n1.Add  2.Show  3.Edit  4.Search  5.Exit\nChoice: ";
+        cin >> choice;
+        cin.ignore();
+
+        if (choice == 1) ed.addFile();
+        else if (choice == 2) ed.showFile();
+        else if (choice == 3) ed.editFile();
+        else if (choice == 4) ed.searchText();
+        else if (choice == 5) break;
+    }
+    return 0;
+}
